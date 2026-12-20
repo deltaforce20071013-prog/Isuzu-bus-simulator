@@ -1,0 +1,321 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #101820;
+    font-family: Arial, sans-serif;
+    touch-action: none;
+}
+
+#game {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+#loadingScreen {
+    position: absolute;
+    inset: 0;
+    background: #101820;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    z-index: 100;
+}
+
+#loadingTitle {
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+#loadingSubtitle {
+    font-size: 13px;
+    color: #aaa;
+    margin-top: 10px;
+}
+
+#loadingBar {
+    width: 75%;
+    height: 7px;
+    background: #333;
+    border-radius: 10px;
+    margin-top: 30px;
+    overflow: hidden;
+}
+
+#loadingProgress {
+    height: 100%;
+    width: 0%;
+    background: #e5b52b;
+    transition: width .2s;
+}
+
+#loadingPercent {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #e5b52b;
+}
+
+#startScreen {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(#101820dd, #101820);
+    z-index: 90;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    color: white;
+}
+
+#startScreen h1 {
+    font-size: 28px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.mainButton {
+    padding: 15px 35px;
+    border: 0;
+    border-radius: 8px;
+    background: #e5b52b;
+    color: #111;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+#dashboard {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    display: none;
+}
+
+#speedPanel {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #101820dd;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 10px;
+}
+
+#speedValue {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+#speedUnit {
+    font-size: 11px;
+    color: #bbb;
+}
+
+#gearPanel {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #101820dd;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+#gearValue {
+    font-size: 25px;
+    font-weight: bold;
+    color: #e5b52b;
+}
+
+#cameraButton {
+    position: absolute;
+    top: 100px;
+    right: 15px;
+    pointer-events: auto;
+}
+
+#dashboard button {
+    border: 1px solid #777;
+    background: #202a33dd;
+    color: white;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 12px;
+}
+
+#controls {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 0 20px;
+    pointer-events: none;
+}
+
+#steeringControls {
+    display: flex;
+    gap: 12px;
+    pointer-events: auto;
+}
+
+.controlButton {
+    width: 65px;
+    height: 65px;
+    border-radius: 50% !important;
+    background: #202a33cc !important;
+    border: 2px solid #aaa !important;
+    color: white;
+    font-size: 24px !important;
+}
+
+#pedals {
+    display: flex;
+    gap: 12px;
+    pointer-events: auto;
+}
+
+.pedal {
+    width: 65px;
+    height: 90px;
+    border-radius: 12px !important;
+    background: #202a33dd !important;
+    border: 2px solid #aaa !important;
+}
+
+#gearSelector {
+    position: absolute;
+    bottom: 125px;
+    right: 20px;
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+#gearSelector button {
+    min-width: 45px;
+}
+
+#gearSelector button.active {
+    background: #e5b52b !important;
+    color: #111 !important;
+}
+
+#mirrorContainer {
+    position: absolute;
+    top: 65px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+}
+
+.mirror {
+    width: 90px;
+    height: 55px;
+    background: #111;
+    border: 2px solid #888;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.mirror canvas {
+    width: 100%;
+    height: 100%;
+}
+
+#doorButton {
+    position: absolute;
+    left: 15px;
+    top: 110px;
+    pointer-events: auto;
+}
+
+#visorButton {
+    position: absolute;
+    left: 15px;
+    top: 160px;
+    pointer-events: auto;
+}
+
+#handbrakeButton {
+    position: absolute;
+    bottom: 130px;
+    left: 20px;
+    pointer-events: auto;
+}
+
+#signalControls {
+    position: absolute;
+    top: 160px;
+    right: 15px;
+    display: flex;
+    gap: 5px;
+    pointer-events: auto;
+}
+
+#signalControls button {
+    padding: 10px;
+}
+
+#lightButton {
+    position: absolute;
+    top: 210px;
+    right: 15px;
+    pointer-events: auto;
+}
+
+#hudMessage {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    background: #0009;
+    padding: 12px 20px;
+    border-radius: 8px;
+    display: none;
+}
+
+@media (max-width: 600px) {
+    #loadingTitle {
+        font-size: 22px;
+    }
+
+    .controlButton {
+        width: 58px;
+        height: 58px;
+    }
+
+    .pedal {
+        width: 55px;
+        height: 80px;
+    }
+
+    .mirror {
+        width: 72px;
+        height: 45px;
+    }
+}
