@@ -5,118 +5,428 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#101820">
 <title>Isuzu SAZ HC 40 Simulator</title>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{width:100%;height:100%;overflow:hidden;background:#101820;font-family:Arial,sans-serif;touch-action:none}
-#game{position:fixed;inset:0;width:100%;height:100%;overflow:hidden}
-canvas{display:block;width:100%;height:100%}
-#loadingScreen{position:absolute;inset:0;background:#101820;display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;z-index:100}
-#loadingTitle{font-size:26px;font-weight:bold;letter-spacing:2px}
-#loadingSubtitle{font-size:13px;color:#aaa;margin-top:10px}
-#loadingBar{width:75%;height:7px;background:#333;border-radius:10px;margin-top:30px;overflow:hidden}
-#loadingProgress{height:100%;width:0%;background:#e5b52b;transition:width .2s}
-#loadingPercent{margin-top:12px;font-size:14px;color:#e5b52b}
-#startScreen{position:absolute;inset:0;background:linear-gradient(#101820dd,#101820);z-index:90;display:none;align-items:center;justify-content:center;flex-direction:column;color:white}
-#startScreen h1{font-size:28px;text-align:center;margin-bottom:20px}
-.mainButton{padding:15px 35px;border:0;border-radius:8px;background:#e5b52b;color:#111;font-weight:bold;font-size:16px}
-#dashboard{position:absolute;inset:0;pointer-events:none;display:none}
-#speedPanel{position:absolute;top:15px;left:15px;background:#101820dd;color:white;padding:12px 18px;border-radius:10px}
-#speedValue{font-size:30px;font-weight:bold}
-#speedUnit{font-size:11px;color:#bbb}
-#gearPanel{position:absolute;top:15px;right:15px;background:#101820dd;color:#fff;padding:12px 20px;border-radius:10px;text-align:center}
-#gearValue{font-size:25px;font-weight:bold;color:#e5b52b}
-#cameraButton{position:absolute;top:100px;right:15px;pointer-events:auto}
-#dashboard button{border:1px solid #777;background:#202a33dd;color:white;border-radius:8px;padding:10px;font-size:12px}
-#controls{position:absolute;bottom:20px;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-end;padding:0 20px;pointer-events:none}
-#steeringControls{display:flex;gap:12px;pointer-events:auto}
-.controlButton{width:65px;height:65px;border-radius:50%!important;background:#202a33cc!important;border:2px solid #aaa!important;color:white;font-size:24px!important}
-#pedals{display:flex;gap:12px;pointer-events:auto}
-.pedal{width:65px;height:90px;border-radius:12px!important;background:#202a33dd!important;border:2px solid #aaa!important}
-#gearSelector{position:absolute;bottom:125px;right:20px;pointer-events:auto;display:flex;flex-direction:column;gap:5px}
-#gearSelector button{min-width:45px}
-#gearSelector button.active{background:#e5b52b!important;color:#111!important}
-#mirrorContainer{position:absolute;top:65px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
-.mirror{width:90px;height:55px;background:#111;border:2px solid #888;border-radius:5px;overflow:hidden}
-.mirror canvas{width:100%;height:100%}
-#doorButton{position:absolute;left:15px;top:110px;pointer-events:auto}
-#visorButton{position:absolute;left:15px;top:160px;pointer-events:auto}
-#handbrakeButton{position:absolute;bottom:130px;left:20px;pointer-events:auto}
-#signalControls{position:absolute;top:160px;right:15px;display:flex;gap:5px;pointer-events:auto}
-#signalControls button{padding:10px}
-#lightButton{position:absolute;top:210px;right:15px;pointer-events:auto}
-#hudMessage{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:white;background:#0009;padding:12px 20px;border-radius:8px;display:none}
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html,body{
+width:100%;
+height:100%;
+overflow:hidden;
+background:#101820;
+font-family:Arial,sans-serif;
+touch-action:none;
+}
+
+#game{
+position:fixed;
+inset:0;
+width:100%;
+height:100%;
+overflow:hidden;
+}
+
+canvas{
+display:block;
+width:100%;
+height:100%;
+}
+
+#loadingScreen{
+position:absolute;
+inset:0;
+background:#101820;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+color:white;
+z-index:100;
+}
+
+#loadingTitle{
+font-size:26px;
+font-weight:bold;
+letter-spacing:2px;
+}
+
+#loadingSubtitle{
+font-size:13px;
+color:#aaa;
+margin-top:10px;
+text-align:center;
+}
+
+#loadingBar{
+width:75%;
+height:7px;
+background:#333;
+border-radius:10px;
+margin-top:30px;
+overflow:hidden;
+}
+
+#loadingProgress{
+height:100%;
+width:0%;
+background:#e5b52b;
+transition:width .2s;
+}
+
+#loadingPercent{
+margin-top:12px;
+font-size:14px;
+color:#e5b52b;
+}
+
+#startScreen{
+position:absolute;
+inset:0;
+background:linear-gradient(#101820dd,#101820);
+z-index:90;
+display:none;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+color:white;
+}
+
+#startScreen h1{
+font-size:28px;
+text-align:center;
+margin-bottom:20px;
+}
+
+.mainButton{
+padding:15px 35px;
+border:0;
+border-radius:8px;
+background:#e5b52b;
+color:#111;
+font-weight:bold;
+font-size:16px;
+}
+
+#dashboard{
+position:absolute;
+inset:0;
+pointer-events:none;
+display:none;
+}
+
+#speedPanel{
+position:absolute;
+top:15px;
+left:15px;
+background:#101820dd;
+color:white;
+padding:12px 18px;
+border-radius:10px;
+}
+
+#speedValue{
+font-size:30px;
+font-weight:bold;
+}
+
+#speedUnit{
+font-size:11px;
+color:#bbb;
+}
+
+#gearPanel{
+position:absolute;
+top:15px;
+right:15px;
+background:#101820dd;
+color:white;
+padding:12px 20px;
+border-radius:10px;
+text-align:center;
+}
+
+#gearValue{
+font-size:25px;
+font-weight:bold;
+color:#e5b52b;
+}
+
+#dashboard button{
+border:1px solid #777;
+background:#202a33dd;
+color:white;
+border-radius:8px;
+padding:10px;
+font-size:12px;
+}
+
+#cameraButton{
+position:absolute;
+top:100px;
+right:15px;
+pointer-events:auto;
+}
+
+#controls{
+position:absolute;
+bottom:20px;
+left:0;
+right:0;
+display:flex;
+justify-content:space-between;
+align-items:flex-end;
+padding:0 20px;
+pointer-events:none;
+}
+
+#steeringControls{
+display:flex;
+gap:12px;
+pointer-events:auto;
+}
+
+.controlButton{
+width:65px;
+height:65px;
+border-radius:50%!important;
+background:#202a33cc!important;
+border:2px solid #aaa!important;
+color:white;
+font-size:24px!important;
+}
+
+#pedals{
+display:flex;
+gap:12px;
+pointer-events:auto;
+}
+
+.pedal{
+width:65px;
+height:90px;
+border-radius:12px!important;
+background:#202a33dd!important;
+border:2px solid #aaa!important;
+}
+
+#gearSelector{
+position:absolute;
+bottom:125px;
+right:20px;
+pointer-events:auto;
+display:flex;
+flex-direction:column;
+gap:5px;
+}
+
+#gearSelector button{
+min-width:45px;
+}
+
+#gearSelector button.active{
+background:#e5b52b!important;
+color:#111!important;
+}
+
+#mirrorContainer{
+position:absolute;
+top:65px;
+left:50%;
+transform:translateX(-50%);
+display:flex;
+gap:8px;
+}
+
+.mirror{
+width:90px;
+height:55px;
+background:#111;
+border:2px solid #888;
+border-radius:5px;
+overflow:hidden;
+}
+
+.mirror canvas{
+width:100%;
+height:100%;
+}
+
+#doorButton{
+position:absolute;
+left:15px;
+top:110px;
+pointer-events:auto;
+}
+
+#visorButton{
+position:absolute;
+left:15px;
+top:160px;
+pointer-events:auto;
+}
+
+#handbrakeButton{
+position:absolute;
+bottom:130px;
+left:20px;
+pointer-events:auto;
+}
+
+#signalControls{
+position:absolute;
+top:160px;
+right:15px;
+display:flex;
+gap:5px;
+pointer-events:auto;
+}
+
+#lightButton{
+position:absolute;
+top:210px;
+right:15px;
+pointer-events:auto;
+}
+
+#hudMessage{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+color:white;
+background:#0009;
+padding:12px 20px;
+border-radius:8px;
+display:none;
+z-index:50;
+}
+
 @media(max-width:600px){
-#loadingTitle{font-size:22px}
-.controlButton{width:58px;height:58px}
-.pedal{width:55px;height:80px}
-.mirror{width:72px;height:45px}
+#loadingTitle{
+font-size:22px;
+}
+
+.controlButton{
+width:58px;
+height:58px;
+}
+
+.pedal{
+width:55px;
+height:80px;
+}
+
+.mirror{
+width:72px;
+height:45px;
+}
+
+#controls{
+padding:0 12px;
+}
+
+#gearSelector{
+right:12px;
+}
 }
 </style>
 </head>
+
 <body>
+
 <div id="game"></div>
+
 <div id="loadingScreen">
 <div id="loadingTitle">ISUZU SAZ HC 40</div>
 <div id="loadingSubtitle">SIMULATOR YUKLANMOQDA</div>
-<div id="loadingBar"><div id="loadingProgress"></div></div>
+<div id="loadingBar">
+<div id="loadingProgress"></div>
+</div>
 <div id="loadingPercent">0%</div>
 </div>
+
 <div id="startScreen">
 <h1>ISUZU SAZ HC 40</h1>
-<button class="mainButton" id="startButton">O'YINNI BOSHLASH</button>
+<button class="mainButton" id="startButton">
+O'YINNI BOSHLASH
+</button>
 </div>
+
 <div id="dashboard">
+
 <div id="speedPanel">
 <div id="speedValue">0</div>
 <div id="speedUnit">KM/H</div>
 </div>
+
 <div id="gearPanel">
 <div>UZATMA</div>
 <div id="gearValue">N</div>
 </div>
+
 <button id="cameraButton">FPP / TPP</button>
+
 <div id="mirrorContainer">
 <div class="mirror" id="leftMirror"></div>
 <div class="mirror" id="centerMirror"></div>
 <div class="mirror" id="rightMirror"></div>
 </div>
+
 <div id="signalControls">
 <button id="leftSignal">◀</button>
 <button id="hazardSignal">⚠</button>
 <button id="rightSignal">▶</button>
 </div>
+
 <button id="lightButton">CHIROQ</button>
 <button id="doorButton">ESHIK</button>
 <button id="visorButton">QUYOSH TO'SQICH</button>
 <button id="handbrakeButton">HANDBRAKE</button>
+
 <div id="controls">
+
 <div id="steeringControls">
 <button class="controlButton" id="steerLeft">◀</button>
 <button class="controlButton" id="steerRight">▶</button>
 </div>
+
 <div id="pedals">
 <button class="pedal" id="clutchButton">CLUTCH</button>
 <button class="pedal" id="brakeButton">BRAKE</button>
 <button class="pedal" id="gasButton">GAS</button>
 </div>
+
 </div>
+
 <div id="gearSelector">
 <button data-gear="P">P</button>
 <button data-gear="R">R</button>
 <button data-gear="N" class="active">N</button>
 <button data-gear="D">D</button>
 </div>
+
 <div id="hudMessage"></div>
 </div>
+
 <script>
 "use strict";
 
+/* =================================
+   CONFIGURATION
+================================= */
+
 const CONFIG={
-modelPath:"./Untitled.glb?v=7",
+modelPath:"./Untitled.glb",
 mapSize:100,
 maxSpeed:100,
+reverseMaxSpeed:20,
 acceleration:8,
 braking:18,
 steeringSpeed:1.7,
@@ -125,69 +435,129 @@ cameraDistance:11,
 cameraHeight:3.5
 };
 
-let scene,camera,renderer,clock,loader;
+/* =================================
+   GLOBAL VARIABLES
+================================= */
+
+let scene;
+let camera;
+let renderer;
+let clock;
+let loader;
+
 let bus=null;
 let mixer=null;
+
 let gameStarted=false;
 let loadingProgress=0;
+
 let cameraMode="FPP";
+
 let speed=0;
 let steering=0;
 let throttle=0;
 let brake=0;
 let clutch=0;
+
 let handbrake=true;
 let currentGear="N";
 let engineOn=false;
+
 let headlights=false;
 let leftIndicator=false;
 let rightIndicator=false;
 let hazardLights=false;
+
 let doorOpen=false;
 let visorOpen=false;
+
 let cameraYaw=0;
 let cameraPitch=0;
+
 let cameraDragging=false;
 let previousTouchX=0;
 let previousTouchY=0;
+
 let wheelNodes={};
 let wheelMeshes={};
 let wheelRotation=0;
+
 let doorPivot=null;
 let visorNodes=[];
+
 let mirrorCameras=[];
 let mirrorRenderers=[];
+
 let keys={};
 
 const game=document.getElementById("game");
 const loadingScreen=document.getElementById("loadingScreen");
 const startScreen=document.getElementById("startScreen");
 const dashboard=document.getElementById("dashboard");
-const loadingProgressBar=document.getElementById("loadingProgress");
-const loadingPercent=document.getElementById("loadingPercent");
-const speedValue=document.getElementById("speedValue");
-const gearValue=document.getElementById("gearValue");
-const hudMessage=document.getElementById("hudMessage");
+
+const loadingProgressBar=
+document.getElementById("loadingProgress");
+
+const loadingPercent=
+document.getElementById("loadingPercent");
+
+const loadingSubtitle=
+document.getElementById("loadingSubtitle");
+
+const speedValue=
+document.getElementById("speedValue");
+
+const gearValue=
+document.getElementById("gearValue");
+
+const hudMessage=
+document.getElementById("hudMessage");
+
+/* =================================
+   LOADING SCREEN
+================================= */
 
 function updateLoading(value){
+
 loadingProgress=Math.min(100,Math.max(0,value));
-loadingProgressBar.style.width=loadingProgress+"%";
-loadingPercent.textContent=Math.round(loadingProgress)+"%";
+
+loadingProgressBar.style.width=
+loadingProgress+"%";
+
+loadingPercent.textContent=
+Math.round(loadingProgress)+"%";
+
 }
 
 function showMessage(message){
+
 hudMessage.textContent=message;
 hudMessage.style.display="block";
+
 clearTimeout(showMessage.timer);
+
 showMessage.timer=setTimeout(()=>{
 hudMessage.style.display="none";
 },1800);
+
 }
 
+/* =================================
+   INITIALIZE SCENE
+================================= */
+
 function initializeScene(){
+
 scene=new THREE.Scene();
-scene.background=new THREE.Color(0x91a9ba);
-scene.fog=new THREE.Fog(0x91a9ba,80,220);
+
+scene.background=
+new THREE.Color(0x91a9ba);
+
+scene.fog=new THREE.Fog(
+0x91a9ba,
+80,
+220
+);
 
 camera=new THREE.PerspectiveCamera(
 65,
@@ -203,134 +573,231 @@ antialias:true,
 powerPreference:"high-performance"
 });
 
-renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5));
-renderer.setSize(window.innerWidth,window.innerHeight);
+renderer.setPixelRatio(
+Math.min(window.devicePixelRatio,1.5)
+);
+
+renderer.setSize(
+window.innerWidth,
+window.innerHeight
+);
+
 renderer.shadowMap.enabled=true;
-renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.outputEncoding=THREE.sRGBEncoding;
+
+renderer.shadowMap.type=
+THREE.PCFSoftShadowMap;
+
+renderer.outputEncoding=
+THREE.sRGBEncoding;
+
 game.appendChild(renderer.domElement);
 
 clock=new THREE.Clock();
 
-const ambient=new THREE.HemisphereLight(0xffffff,0x59616b,1.7);
+const ambient=new THREE.HemisphereLight(
+0xffffff,
+0x59616b,
+1.7
+);
+
 scene.add(ambient);
 
-const sunlight=new THREE.DirectionalLight(0xffffff,2.0);
+const sunlight=new THREE.DirectionalLight(
+0xffffff,
+2.0
+);
+
 sunlight.position.set(35,60,20);
 sunlight.castShadow=true;
+
 sunlight.shadow.mapSize.width=1024;
 sunlight.shadow.mapSize.height=1024;
+
 scene.add(sunlight);
 
 createEnvironment();
 createMirrorCameras();
 loadBusModel();
+
 }
 
+/* =================================
+   ENVIRONMENT
+================================= */
+
 function createEnvironment(){
-const groundGeometry=new THREE.PlaneGeometry(
+
+const groundGeometry=
+new THREE.PlaneGeometry(
 CONFIG.mapSize,
 CONFIG.mapSize
 );
 
-const groundMaterial=new THREE.MeshStandardMaterial({
+const groundMaterial=
+new THREE.MeshStandardMaterial({
 color:0x777b73,
 roughness:1
 });
 
-const ground=new THREE.Mesh(groundGeometry,groundMaterial);
+const ground=new THREE.Mesh(
+groundGeometry,
+groundMaterial
+);
+
 ground.rotation.x=-Math.PI/2;
 ground.position.y=-0.05;
 ground.receiveShadow=true;
+
 scene.add(ground);
 
-const roadGeometry=new THREE.PlaneGeometry(12,CONFIG.mapSize);
-const roadMaterial=new THREE.MeshStandardMaterial({
+const roadGeometry=
+new THREE.PlaneGeometry(
+12,
+CONFIG.mapSize
+);
+
+const roadMaterial=
+new THREE.MeshStandardMaterial({
 color:0x34383c,
 roughness:0.95
 });
 
-const road=new THREE.Mesh(roadGeometry,roadMaterial);
+const road=new THREE.Mesh(
+roadGeometry,
+roadMaterial
+);
+
 road.rotation.x=-Math.PI/2;
 road.position.set(0,0,0);
 road.receiveShadow=true;
+
 scene.add(road);
 
-const lineMaterial=new THREE.MeshBasicMaterial({
+const lineMaterial=
+new THREE.MeshBasicMaterial({
 color:0xe7e1c9
 });
 
 for(let z=-48;z<50;z+=8){
+
 const line=new THREE.Mesh(
 new THREE.PlaneGeometry(0.15,3),
 lineMaterial
 );
+
 line.rotation.x=-Math.PI/2;
 line.position.set(0,0.015,z);
+
 scene.add(line);
+
 }
 
-const borderMaterial=new THREE.MeshStandardMaterial({
+const borderMaterial=
+new THREE.MeshStandardMaterial({
 color:0x555b55
 });
 
 for(let x=-45;x<=45;x+=15){
-const geometry=new THREE.BoxGeometry(0.5,0.6,0.5);
-const object=new THREE.Mesh(geometry,borderMaterial);
+
+const object=new THREE.Mesh(
+new THREE.BoxGeometry(0.5,0.6,0.5),
+borderMaterial
+);
+
 object.position.set(x,0.3,-20);
 scene.add(object);
+
 }
+
 }
+
+/* =================================
+   MIRROR CAMERAS
+================================= */
 
 function createMirrorCameras(){
-const mirrorDefinitions=[
-{element:"leftMirror",position:[-0.95,1.75,-1.0],rotation:[0,0,0]},
-{element:"centerMirror",position:[0,1.8,-1.1],rotation:[0,0,0]},
-{element:"rightMirror",position:[0.95,1.75,-1.0],rotation:[0,0,0]}
+
+const definitions=[
+"leftMirror",
+"centerMirror",
+"rightMirror"
 ];
 
-mirrorDefinitions.forEach((definition)=>{
-const mirrorCamera=new THREE.PerspectiveCamera(65,1.5,0.1,100);
+definitions.forEach(id=>{
+
+const mirrorCamera=
+new THREE.PerspectiveCamera(
+65,
+1.5,
+0.1,
+100
+);
+
 mirrorCameras.push(mirrorCamera);
 
-const element=document.getElementById(definition.element);
-const mirrorRenderer=new THREE.WebGLRenderer({
+const element=document.getElementById(id);
+
+const mirrorRenderer=
+new THREE.WebGLRenderer({
 antialias:false,
 alpha:false
 });
 
 mirrorRenderer.setPixelRatio(0.6);
 mirrorRenderer.setSize(144,90);
-element.appendChild(mirrorRenderer.domElement);
+
+element.appendChild(
+mirrorRenderer.domElement
+);
+
 mirrorRenderers.push(mirrorRenderer);
+
 });
+
 }
 
+/* =================================
+   LOAD BUS MODEL
+================================= */
+
 function loadBusModel(){
+
 loader=new THREE.GLTFLoader();
 
+updateLoading(5);
+
 loader.load(
+
 CONFIG.modelPath,
+
 function(gltf){
+
 bus=gltf.scene;
+
 scene.add(bus);
 
-bus.traverse((object)=>{
+bus.traverse(function(object){
+
 if(object.isMesh){
+
 object.castShadow=true;
 object.receiveShadow=true;
 object.frustumCulled=true;
+
 }
 
 if(object.name==="wheel_lf_dummy"){
 wheelNodes.lf=object;
 }
+
 if(object.name==="wheel_rf_dummy"){
 wheelNodes.rf=object;
 }
+
 if(object.name==="wheel_lb_dummy"){
 wheelNodes.lb=object;
 }
+
 if(object.name==="wheel_rb_dummy"){
 wheelNodes.rb=object;
 }
@@ -338,12 +805,15 @@ wheelNodes.rb=object;
 if(object.name==="wheel_lf"){
 wheelMeshes.lf=object;
 }
+
 if(object.name==="wheel_rf"){
 wheelMeshes.rf=object;
 }
+
 if(object.name==="wheel_lb"){
 wheelMeshes.lb=object;
 }
+
 if(object.name==="wheel_rb"){
 wheelMeshes.rb=object;
 }
@@ -352,42 +822,60 @@ if(object.name==="door_lf_dummy"){
 doorPivot=object;
 }
 
-if(object.name==="primary"||
-object.name==="chassis.1"||
-object.name==="chassis_rea.1"||
-object.name==="chassis.3"){
-if(object.material){
-object.material.color.set(0xffffff);
-}
-}
 });
 
 bus.position.set(0,0,0);
-bus.scale.set(1,1,1);
 
 updateLoading(100);
 
-setTimeout(()=>{
+setTimeout(function(){
+
 loadingScreen.style.display="none";
 startScreen.style.display="flex";
+
 },500);
+
 },
+
 function(xhr){
+
 if(xhr.total>0){
-updateLoading(xhr.loaded/xhr.total*95);
-}
-},
-function(error){
-console.error("Model loading error:",error);
-loadingPercent.textContent="MODEL YUKLANMADI";
-}
-);
+
+const percent=5+
+(xhr.loaded/xhr.total)*90;
+
+updateLoading(percent);
+
 }
 
+},
+
+function(error){
+
+console.error("GLB MODEL ERROR:",error);
+
+loadingSubtitle.textContent=
+"MODEL YUKLANMADI. FAYL MANZILINI TEKSHIRING.";
+
+loadingPercent.textContent="XATOLIK";
+
+}
+
+);
+
+}
+
+/* =================================
+   START GAME
+================================= */
+
 function startGame(){
+
 if(!bus){
-showMessage("Avtobus hali yuklanmagan");
+
+showMessage("AVTOBUS HALI YUKLANMAGAN");
 return;
+
 }
 
 gameStarted=true;
@@ -398,34 +886,62 @@ startScreen.style.display="none";
 dashboard.style.display="block";
 
 cameraMode="FPP";
+
 updateCameraMode();
+
 animate();
+
 }
 
+/* =================================
+   CAMERA MODE
+================================= */
+
 function updateCameraMode(){
+
 if(!bus)return;
 
 if(cameraMode==="FPP"){
-camera.position.set(-0.67,1.30,-2.05);
+
+camera.position.set(
+-0.67,
+1.30,
+-2.05
+);
+
 cameraYaw=0;
 cameraPitch=0;
+
 }else{
+
 cameraYaw=0;
 cameraPitch=-0.12;
+
 }
 
 showMessage(cameraMode+" KAMERA");
+
 }
 
 function switchCamera(){
-cameraMode=cameraMode==="FPP"?"TPP":"FPP";
+
+cameraMode=
+cameraMode==="FPP"?"TPP":"FPP";
+
 updateCameraMode();
+
 }
 
+/* =================================
+   TPP CAMERA
+================================= */
+
 function updateThirdPersonCamera(){
+
 if(!bus||cameraMode!=="TPP")return;
 
 const target=new THREE.Vector3();
+
 bus.getWorldPosition(target);
 
 const offset=new THREE.Vector3(
@@ -435,18 +951,31 @@ Math.cos(cameraYaw)*CONFIG.cameraDistance
 );
 
 camera.position.copy(target).add(offset);
+
 camera.lookAt(
 target.x,
 target.y+1.6,
 target.z
 );
+
 }
 
+/* =================================
+   FPP CAMERA
+================================= */
+
 function updateFirstPersonCamera(){
+
 if(!bus||cameraMode!=="FPP")return;
 
-const position=new THREE.Vector3(-0.67,1.30,-2.05);
+const position=new THREE.Vector3(
+-0.67,
+1.30,
+-2.05
+);
+
 bus.localToWorld(position);
+
 camera.position.copy(position);
 
 const direction=new THREE.Vector3(
@@ -455,19 +984,27 @@ Math.sin(cameraPitch),
 -Math.cos(cameraYaw)*Math.cos(cameraPitch)
 );
 
-const lookTarget=camera.position.clone().add(direction);
+const lookTarget=
+camera.position.clone().add(direction);
+
 camera.lookAt(lookTarget);
+
 }
 
 function updateCamera(){
+
 if(cameraMode==="FPP"){
 updateFirstPersonCamera();
 }else{
 updateThirdPersonCamera();
 }
-}
+
+/* =================================
+   WHEEL UPDATE
+================================= */
 
 function updateWheels(delta){
+
 if(!bus)return;
 
 const steeringAngle=steering*0.55;
@@ -475,270 +1012,460 @@ const steeringAngle=steering*0.55;
 if(wheelNodes.lf){
 wheelNodes.lf.rotation.y=steeringAngle;
 }
+
 if(wheelNodes.rf){
 wheelNodes.rf.rotation.y=steeringAngle;
 }
 
-wheelRotation+=(speed/3.6/CONFIG.wheelRadius)*delta;
+wheelRotation+=
+(speed/3.6/CONFIG.wheelRadius)*delta;
 
-["lf","rf","lb","rb"].forEach((name)=>{
+["lf","rf","lb","rb"].forEach(name=>{
+
 const wheel=wheelMeshes[name];
+
 if(wheel){
 wheel.rotation.x=wheelRotation;
 }
+
 });
+
 }
 
+/* =================================
+   VEHICLE PHYSICS
+================================= */
+
 function updateVehicle(delta){
+
 if(!bus)return;
 
 if(engineOn&&currentGear==="D"&&clutch===0){
-speed+=throttle*CONFIG.acceleration*delta;
+
+speed+=throttle*
+CONFIG.acceleration*delta;
+
 }else if(engineOn&&currentGear==="R"&&clutch===0){
-speed+=throttle*CONFIG.acceleration*delta;
+
+speed-=throttle*
+CONFIG.acceleration*delta;
+
 }else{
+
 speed-=Math.sign(speed)*2*delta;
+
 }
 
 if(brake>0){
-speed-=Math.sign(speed)*CONFIG.braking*brake*delta;
+
+speed-=Math.sign(speed)*
+CONFIG.braking*brake*delta;
+
 }
 
 if(handbrake){
-speed-=Math.sign(speed)*CONFIG.braking*delta*2;
+
+speed-=Math.sign(speed)*
+CONFIG.braking*delta*2;
+
 }
 
-speed=THREE.MathUtils.clamp(speed,-20,CONFIG.maxSpeed);
+speed=THREE.MathUtils.clamp(
+speed,
+-CONFIG.reverseMaxSpeed,
+CONFIG.maxSpeed
+);
 
-if(Math.abs(speed)<0.15)speed=0;
+if(Math.abs(speed)<0.15){
+speed=0;
+}
 
-if(currentGear==="D"&&speed>=0){
+if(currentGear==="D"&&speed>0){
+
 bus.position.z-=speed/3.6*delta;
+
 }
-if(currentGear==="R"&&speed<=0){
+
+if(currentGear==="R"&&speed<0){
+
 bus.position.z+=Math.abs(speed)/3.6*delta;
+
 }
 
 if(Math.abs(speed)>0.1){
-bus.rotation.y-=steering*CONFIG.steeringSpeed*delta*
-Math.min(Math.abs(speed)/25,1);
-}
 
-bus.rotation.y=THREE.MathUtils.euclideanModulo(
-bus.rotation.y+Math.PI,
-Math.PI*2
-)-Math.PI;
+bus.rotation.y-=
+steering*
+CONFIG.steeringSpeed*
+delta*
+Math.min(Math.abs(speed)/25,1);
+
+}
 
 updateWheels(delta);
 
-speedValue.textContent=Math.abs(Math.round(speed));
+speedValue.textContent=
+Math.abs(Math.round(speed));
+
 gearValue.textContent=currentGear;
+
 }
+/* =================================
+   MIRROR UPDATE
+================================= */
 
 function updateMirrors(){
-if(!bus||mirrorCameras.length===0)return;
 
-const mirrorPositions=[
-new THREE.Vector3(-1.5,2.0,-0.4),
-new THREE.Vector3(0,2.0,-1.0),
-new THREE.Vector3(1.5,2.0,-0.4)
+if(!bus)return;
+
+const positions=[
+new THREE.Vector3(-1.5,2,-0.4),
+new THREE.Vector3(0,2,-1),
+new THREE.Vector3(1.5,2,-0.4)
+];
+
+const targets=[
+new THREE.Vector3(-5,1.5,5),
+new THREE.Vector3(0,1.5,7),
+new THREE.Vector3(5,1.5,5)
 ];
 
 mirrorCameras.forEach((mirrorCamera,index)=>{
-const worldPosition=mirrorPositions[index].clone();
-bus.localToWorld(worldPosition);
-mirrorCamera.position.copy(worldPosition);
 
-const target=new THREE.Vector3(0,1.5,5);
+const position=positions[index].clone();
+const target=targets[index].clone();
+
+bus.localToWorld(position);
 bus.localToWorld(target);
+
+mirrorCamera.position.copy(position);
 mirrorCamera.lookAt(target);
 
-mirrorRenderers[index].render(scene,mirrorCamera);
+mirrorRenderers[index].render(
+scene,
+mirrorCamera
+);
+
 });
+
 }
 
+/* =================================
+   MAIN ANIMATION
+================================= */
+
 function animate(){
+
 if(!gameStarted)return;
 
 requestAnimationFrame(animate);
 
-const delta=Math.min(clock.getDelta(),0.05);
+const delta=Math.min(
+clock.getDelta(),
+0.05
+);
 
 updateVehicle(delta);
 updateCamera();
+
 renderer.render(scene,camera);
+
 updateMirrors();
-}  
- function setupButton(id,down,up){
+
+}
+
+/* =================================
+   BUTTON CONTROL
+================================= */
+
+function setupButton(id,down,up){
+
 const element=document.getElementById(id);
+
 if(!element)return;
 
-element.addEventListener("pointerdown",(event)=>{
+element.addEventListener("pointerdown",event=>{
+
 event.preventDefault();
+
 down();
+
 });
 
-element.addEventListener("pointerup",(event)=>{
+element.addEventListener("pointerup",event=>{
+
 event.preventDefault();
+
 up();
+
 });
 
 element.addEventListener("pointercancel",up);
 element.addEventListener("pointerleave",up);
+
 }
 
+/* =================================
+   GAME CONTROLS
+================================= */
+
 function setupControls(){
-setupButton("gasButton",
+
+setupButton(
+"gasButton",
 ()=>{throttle=1;},
 ()=>{throttle=0;}
 );
 
-setupButton("brakeButton",
+setupButton(
+"brakeButton",
 ()=>{brake=1;},
 ()=>{brake=0;}
 );
 
-setupButton("clutchButton",
+setupButton(
+"clutchButton",
 ()=>{clutch=1;},
 ()=>{clutch=0;}
 );
 
-setupButton("steerLeft",
+setupButton(
+"steerLeft",
 ()=>{steering=-1;},
 ()=>{if(steering<0)steering=0;}
 );
 
-setupButton("steerRight",
+setupButton(
+"steerRight",
 ()=>{steering=1;},
 ()=>{if(steering>0)steering=0;}
 );
 
+/* START */
+
 document.getElementById("startButton")
 .addEventListener("click",startGame);
+
+/* CAMERA */
 
 document.getElementById("cameraButton")
 .addEventListener("click",switchCamera);
 
+/* HANDBRAKE */
+
 document.getElementById("handbrakeButton")
 .addEventListener("click",()=>{
+
 handbrake=!handbrake;
-showMessage(handbrake?"HANDBRAKE YOQILDI":"HANDBRAKE O'CHDI");
+
+showMessage(
+handbrake?
+"HANDBRAKE YOQILDI":
+"HANDBRAKE O'CHDI"
+);
+
 });
 
-document.querySelectorAll("[data-gear]").forEach(button=>{
+/* GEAR SELECTOR */
+
+document.querySelectorAll("[data-gear]")
+.forEach(button=>{
+
 button.addEventListener("click",()=>{
+
 const selected=button.dataset.gear;
 
 if(Math.abs(speed)>1){
+
 showMessage("AVVAL TO'XTANG");
+
 return;
+
 }
 
-if(selected==="P"||selected==="R"||
-selected==="N"||selected==="D"){
 currentGear=selected;
 
 document.querySelectorAll("[data-gear]")
-.forEach(item=>item.classList.remove("active"));
+.forEach(item=>{
+item.classList.remove("active");
+});
 
 button.classList.add("active");
+
 gearValue.textContent=currentGear;
-}
+
 });
+
 });
+
+/* LIGHTS */
 
 document.getElementById("lightButton")
 .addEventListener("click",()=>{
+
 headlights=!headlights;
 
 if(bus){
+
 bus.traverse(object=>{
+
 if(object.isLight){
+
 object.visible=headlights;
-}
-});
+
 }
 
-showMessage(headlights?"CHIROQLAR YOQILDI":"CHIROQLAR O'CHDI");
 });
+
+}
+
+showMessage(
+headlights?
+"CHIROQLAR YOQILDI":
+"CHIROQLAR O'CHDI"
+);
+
+});
+
+/* LEFT SIGNAL */
 
 document.getElementById("leftSignal")
 .addEventListener("click",()=>{
+
 leftIndicator=!leftIndicator;
 rightIndicator=false;
 hazardLights=false;
+
 showMessage("CHAP BURILISH SIGNALI");
+
 });
+
+/* RIGHT SIGNAL */
 
 document.getElementById("rightSignal")
 .addEventListener("click",()=>{
+
 rightIndicator=!rightIndicator;
 leftIndicator=false;
 hazardLights=false;
+
 showMessage("O'NG BURILISH SIGNALI");
+
 });
+
+/* HAZARD */
 
 document.getElementById("hazardSignal")
 .addEventListener("click",()=>{
+
 hazardLights=!hazardLights;
+
 leftIndicator=false;
 rightIndicator=false;
+
 showMessage("AVARIYA SIGNALLARI");
+
 });
+
+/* DOOR */
 
 document.getElementById("doorButton")
 .addEventListener("click",()=>{
+
 if(!doorPivot){
+
 showMessage("ESHIK MODELI TOPILMADI");
+
 return;
+
 }
 
 doorOpen=!doorOpen;
-doorPivot.rotation.y=doorOpen?-1.1:0;
-showMessage(doorOpen?"ESHIK OCHILDI":"ESHIK YOPILDI");
+
+doorPivot.rotation.y=
+doorOpen?-1.1:0;
+
+showMessage(
+doorOpen?
+"ESHIK OCHILDI":
+"ESHIK YOPILDI"
+);
+
 });
+
+/* VISOR */
 
 document.getElementById("visorButton")
 .addEventListener("click",()=>{
+
 visorOpen=!visorOpen;
 
 visorNodes.forEach(node=>{
-node.rotation.x=visorOpen?0.9:0;
+
+node.rotation.x=
+visorOpen?0.9:0;
+
 });
 
-showMessage(visorOpen?
+showMessage(
+visorOpen?
 "QUYOSH TO'SQICHI TUSHIRILDI":
-"QUYOSH TO'SQICHI KO'TARILDI");
+"QUYOSH TO'SQICHI KO'TARILDI"
+);
+
 });
+
 }
 
+/* =================================
+   CAMERA TOUCH CONTROL
+================================= */
+
 function setupCameraTouch(){
+
 const element=renderer.domElement;
 
-element.addEventListener("pointerdown",event=>{
+element.addEventListener(
+"pointerdown",
+event=>{
+
 if(!gameStarted)return;
 
 cameraDragging=true;
+
 previousTouchX=event.clientX;
 previousTouchY=event.clientY;
-});
 
-window.addEventListener("pointermove",event=>{
+}
+);
+
+window.addEventListener(
+"pointermove",
+event=>{
+
 if(!cameraDragging||!gameStarted)return;
 
-const dx=event.clientX-previousTouchX;
-const dy=event.clientY-previousTouchY;
+const dx=
+event.clientX-previousTouchX;
+
+const dy=
+event.clientY-previousTouchY;
 
 previousTouchX=event.clientX;
 previousTouchY=event.clientY;
 
 cameraYaw-=dx*0.005;
+
 cameraPitch-=dy*0.004;
 
 cameraPitch=THREE.MathUtils.clamp(
-cameraPitch,-0.75,0.55
+cameraPitch,
+-0.75,
+0.55
 );
-});
+
+}
+);
 
 window.addEventListener("pointerup",()=>{
 cameraDragging=false;
@@ -747,35 +1474,68 @@ cameraDragging=false;
 window.addEventListener("pointercancel",()=>{
 cameraDragging=false;
 });
+
 }
 
+/* =================================
+   KEYBOARD CONTROL
+================================= */
+
 function setupKeyboard(){
+
 window.addEventListener("keydown",event=>{
+
 keys[event.code]=true;
 
 if(event.code==="KeyW")throttle=1;
+
 if(event.code==="KeyS")brake=1;
+
 if(event.code==="KeyA")steering=-1;
+
 if(event.code==="KeyD")steering=1;
+
 if(event.code==="Space")handbrake=true;
+
 if(event.code==="KeyC")switchCamera();
+
 });
 
 window.addEventListener("keyup",event=>{
+
 keys[event.code]=false;
 
 if(event.code==="KeyW")throttle=0;
+
 if(event.code==="KeyS")brake=0;
-if(event.code==="KeyA"&&steering<0)steering=0;
-if(event.code==="KeyD"&&steering>0)steering=0;
-if(event.code==="Space")handbrake=false;
-});
+
+if(event.code==="KeyA"&&steering<0){
+steering=0;
 }
 
+if(event.code==="KeyD"&&steering>0){
+steering=0;
+}
+
+if(event.code==="Space"){
+handbrake=false;
+}
+
+});
+
+}
+
+/* =================================
+   WINDOW RESIZE
+================================= */
+
 function handleResize(){
+
 if(!camera||!renderer)return;
 
-camera.aspect=window.innerWidth/window.innerHeight;
+camera.aspect=
+window.innerWidth/window.innerHeight;
+
 camera.updateProjectionMatrix();
 
 renderer.setSize(
@@ -786,19 +1546,36 @@ window.innerHeight
 renderer.setPixelRatio(
 Math.min(window.devicePixelRatio,1.5)
 );
+
 }
+
+/* =================================
+   INITIALIZE GAME
+================================= */
 
 function initializeGame(){
+
 initializeScene();
+
 setupControls();
+
 setupCameraTouch();
+
 setupKeyboard();
 
-window.addEventListener("resize",handleResize);
+window.addEventListener(
+"resize",
+handleResize
+);
+
 }
+
+/* =================================
+   START INITIALIZATION
+================================= */
 
 initializeGame();
 
 </script>
 </body>
-</html>   
+</html>
